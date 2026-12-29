@@ -10,12 +10,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      # Файлы лежат в корне (так удобно загружать с телефона) - раскладываем по папкам
       - name: Arrange sources
         run: |
           mkdir -p src/main/java/com/example/autoplace src/main/resources
           cp ./*.java src/main/java/com/example/autoplace/
           cp mcmod.info src/main/resources/
 
+      # Java 8 компилирует мод, Java 17 запускает Gradle
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
