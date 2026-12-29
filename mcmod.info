@@ -1,0 +1,9 @@
+[
+  {
+    "modid": "autoplace",
+    "name": "AutoPlace",
+    "description": "Places a block where you are looking while bridging.",
+    "version": "2.0.0",
+    "mcversion": "1.8.9"
+  }
+]
