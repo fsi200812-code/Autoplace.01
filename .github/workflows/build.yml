@@ -1,0 +1,37 @@
+name: Build mod
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Arrange sources
+        run: |
+          mkdir -p src/main/java/com/example/autoplace src/main/resources
+          cp ./*.java src/main/java/com/example/autoplace/
+          cp mcmod.info src/main/resources/
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: |
+            8
+            17
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.8"
+
+      - name: Build
+        run: gradle build --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AutoPlace
+          path: build/libs/*.jar
+          if-no-files-found: error
